@@ -10,16 +10,16 @@ class IssueModel {
   final DateTime timestamp;
   final int upvotes;
   final int downvotes;
-  final String status;
-  final String? userVote;
+  final String status; // 'Pending', 'In Progress', 'Resolved'
+  final String? userVote; // 'up', 'down', or null
 
   IssueModel({
     required this.id,
     required this.userId,
     required this.userName,
-    required this.userAvatar,
+    this.userAvatar = '',
     required this.description,
-    required this.imageUrls,
+    this.imageUrls = const [],
     required this.department,
     required this.location,
     required this.timestamp,
@@ -68,21 +68,30 @@ class IssueModel {
   }
 
   IssueModel copyWith({
-    String? userVote,
+    String? id,
+    String? userId,
+    String? userName,
+    String? userAvatar,
+    String? description,
+    List<String>? imageUrls,
+    String? department,
+    String? location,
+    DateTime? timestamp,
     int? upvotes,
     int? downvotes,
     String? status,
+    String? userVote,
   }) {
     return IssueModel(
-      id: id,
-      userId: userId,
-      userName: userName,
-      userAvatar: userAvatar,
-      description: description,
-      imageUrls: imageUrls,
-      department: department,
-      location: location,
-      timestamp: timestamp,
+      id: id ?? this.id,
+      userId: userId ?? this.userId,
+      userName: userName ?? this.userName,
+      userAvatar: userAvatar ?? this.userAvatar,
+      description: description ?? this.description,
+      imageUrls: imageUrls ?? this.imageUrls,
+      department: department ?? this.department,
+      location: location ?? this.location,
+      timestamp: timestamp ?? this.timestamp,
       upvotes: upvotes ?? this.upvotes,
       downvotes: downvotes ?? this.downvotes,
       status: status ?? this.status,

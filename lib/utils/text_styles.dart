@@ -17,7 +17,7 @@ class AppTextStyles {
 
   static TextStyle get heading3 => GoogleFonts.inter(
         fontSize: 18,
-        fontWeight: FontWeight.w500,
+        fontWeight: FontWeight.w600,
         color: AppColors.textPrimary,
       );
 
@@ -36,18 +36,12 @@ class AppTextStyles {
   static TextStyle get bodySmall => GoogleFonts.inter(
         fontSize: 12,
         fontWeight: FontWeight.w400,
-        color: AppColors.textSecondary,
+        color: AppColors.textPrimary,
       );
 
   static TextStyle get buttonText => GoogleFonts.inter(
         fontSize: 16,
         fontWeight: FontWeight.w500,
         color: AppColors.white,
-      );
-
-  static TextStyle get caption => GoogleFonts.inter(
-        fontSize: 12,
-        fontWeight: FontWeight.w400,
-        color: AppColors.textSecondary,
       );
 }
